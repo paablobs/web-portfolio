@@ -5,6 +5,7 @@ import About from '../About/About'
 import Experience from '../Experience/Experience'
 import Work from '../Work/Work'
 import Contact from '../Contact/Contact'
+import Cats from '../Cats/Cats.astro'
 import styles from './MainView.module.scss'
 import { languages, translate, type Locale } from '../../i18n'
 
@@ -30,6 +31,7 @@ const sections = [
       <div class={styles.container__sectionInner}>
         <div class={styles.container__sectionTitle}><span>{t(title)}</span><div class={styles.container__sectionTitleLine} /></div>
         <Component language={language} />
+        {id === 'contact' && <Cats />}
       </div>
     </section>
   ))}

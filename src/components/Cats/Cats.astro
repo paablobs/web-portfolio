@@ -1,0 +1,13 @@
+---
+import styles from './Cats.module.scss'
+---
+
+<div class={styles.cats} aria-hidden="true">
+  {['fluffy', 'tuxedo'].map(name => (
+    <div class={`${styles.cats__lane} ${styles[`cats__lane--${name}`]}`}>
+      <div class={styles.cats__path}>
+        <div class={styles.cats__sprite} />
+      </div>
+    </div>
+  ))}
+</div>

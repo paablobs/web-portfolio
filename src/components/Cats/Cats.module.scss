@@ -1,0 +1,160 @@
+@use 'sass:math';
+@use '../../styles/index.module' as *;
+
+// Each sheet is a strip of five equal cells, so frame positions are quarters.
+$stand: 0%;
+$step: 25%;
+$crouch: 50%;
+$stretch: 75%;
+$sleep: 100%;
+
+$cat-width: 100px;
+$cat-height: 85px;
+$cat-width-small: 80px;
+$cat-height-small: 68px;
+$loop: 24s;
+$steps-per-walk: 24;
+
+// Alternates the two walking poses between two points of the loop.
+@mixin walk($from, $to) {
+    @for $i from 0 to $steps-per-walk {
+        #{$from + math.div(($to - $from) * $i, $steps-per-walk)} {
+            background-position-x: if(sass($i % 2 == 0): $step; else: $stand);
+        }
+    }
+}
+
+.cats {
+    display: flex;
+    justify-content: space-between;
+    gap: space(md);
+    margin-top: space(xl);
+    border-bottom: 1px solid color(border);
+    pointer-events: none;
+
+    &__lane {
+        width: 360px;
+        min-width: 0;
+    }
+
+    // The path is one cat narrower than the lane, so translating it by its
+    // own width walks the cat exactly to the far end.
+    &__path {
+        width: calc(100% - #{$cat-width});
+        animation: cat-roam $loop linear infinite;
+    }
+
+    &__sprite {
+        width: $cat-width;
+        height: $cat-height;
+        background-repeat: no-repeat;
+        background-size: 500% 100%;
+        background-position-x: $sleep;
+        animation:
+            cat-pose $loop step-end infinite,
+            cat-facing $loop step-end infinite;
+    }
+
+    &__lane--fluffy &__sprite {
+        background-image: url('../../assets/cats/fluffy.png');
+    }
+
+    &__lane--tuxedo &__sprite {
+        background-image: url('../../assets/cats/tuxedo.png');
+        // Keeps the black fur readable against the dark page.
+        filter: drop-shadow(0 0 1px color(text-muted));
+    }
+
+    // Half a loop apart: one cat naps while the other is up.
+    &__lane--tuxedo &__path,
+    &__lane--tuxedo &__sprite {
+        animation-delay: calc(#{$loop} / -2);
+    }
+
+    @media (max-width: 700px) {
+        // Clears the fixed back-to-top button.
+        margin-bottom: space(xl2);
+
+        &__path {
+            width: calc(100% - #{$cat-width-small});
+        }
+
+        &__sprite {
+            width: $cat-width-small;
+            height: $cat-height-small;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        &__path,
+        &__sprite {
+            animation: none;
+        }
+    }
+}
+
+@keyframes cat-roam {
+    0%,
+    25% {
+        transform: translateX(0);
+    }
+
+    50%,
+    70% {
+        transform: translateX(100%);
+    }
+
+    95%,
+    100% {
+        transform: translateX(0);
+    }
+}
+
+@keyframes cat-pose {
+    0% {
+        background-position-x: $sleep;
+    }
+
+    15% {
+        background-position-x: $stretch;
+    }
+
+    21% {
+        background-position-x: $stand;
+    }
+
+    @include walk(25%, 50%);
+
+    50% {
+        background-position-x: $stand;
+    }
+
+    56% {
+        background-position-x: $crouch;
+    }
+
+    64% {
+        background-position-x: $stand;
+    }
+
+    @include walk(70%, 95%);
+
+    95%,
+    100% {
+        background-position-x: $stand;
+    }
+}
+
+@keyframes cat-facing {
+    0% {
+        transform: scaleX(1);
+    }
+
+    64% {
+        transform: scaleX(-1);
+    }
+
+    100% {
+        transform: scaleX(1);
+    }
+}
