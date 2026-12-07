@@ -87,7 +87,8 @@ $cat-height: 68px;
         left: 0;
         width: $cat-width;
         height: $cat-height;
-        z-index: 250;
+        // Under the header (200), over the page and back-to-top (100).
+        z-index: 150;
         pointer-events: none;
 
         &[data-pose='step'] .play__sprite {
@@ -134,8 +135,8 @@ $cat-height: 68px;
     &__post {
         position: absolute;
         top: 0;
-        left: -8px;
-        width: 16px;
+        left: -1 * space(sm);
+        width: space(md);
         z-index: 1;
         pointer-events: none;
         background: repeating-linear-gradient(180deg, color(accent) 0 8px, color(border) 8px 12px);
@@ -168,9 +169,9 @@ $cat-height: 68px;
     &__controls {
         margin: 0;
         color: color(text);
-        font-family: $pixel-font;
-        font-size: font-size(lg);
-        line-height: line-height(snug);
+        font-family: $base-font;
+        font-size: font-size(xs);
+        line-height: line-height(normal);
     }
 }
 
@@ -181,7 +182,7 @@ $cat-height: 68px;
     &::after {
         content: attr(data-found);
         position: absolute;
-        top: -12px;
+        top: -1 * space(sm2);
         right: space(sm);
         padding: 0 space(sm);
         background-color: color(accent);

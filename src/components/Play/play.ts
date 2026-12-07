@@ -8,7 +8,12 @@ const CAT_KEY = 'pixel-portfolio:cat'
 export function initializePlay(container: HTMLElement, load = () => import('./game')) {
   const start = container.querySelector<HTMLButtonElement>('[data-play-start]')
   const picker = container.querySelector<HTMLDialogElement>('[data-play-picker]')
+  const failure = container.querySelector<HTMLElement>('[data-play-error]')
   if (!start || !picker) return
+
+  const showFailure = (show: boolean) => {
+    if (failure) failure.hidden = !show
+  }
 
   const desktop = window.matchMedia(DESKTOP_QUERY)
   let game: { stop: () => void } | null = null
@@ -19,6 +24,7 @@ export function initializePlay(container: HTMLElement, load = () => import('./ga
       if (picker.open) picker.close()
       game?.stop()
       game = null
+      showFailure(false)
     }
     start.hidden = !desktop.matches || game !== null || loading
   }
@@ -34,6 +40,8 @@ export function initializePlay(container: HTMLElement, load = () => import('./ga
   const begin = async (name: CatName) => {
     if (loading || game) return
     loading = true
+    let failed = false
+    showFailure(false)
     // Hidden while loading, so a second picker cannot open over the game.
     sync()
     try {
@@ -52,11 +60,17 @@ export function initializePlay(container: HTMLElement, load = () => import('./ga
         start.focus({ preventScroll: true })
       })
     } catch (error) {
-      // Offline, or an old tab after a new deployment: offer Play again.
+      // Offline, or an old tab after a new deployment. Browsers may remember
+      // a failed import, so the message asks for a reload.
       console.error(error)
+      failed = true
     } finally {
       loading = false
       sync()
+    }
+    if (failed && desktop.matches) {
+      showFailure(true)
+      start.focus({ preventScroll: true })
     }
   }
 
@@ -70,6 +84,10 @@ export function initializePlay(container: HTMLElement, load = () => import('./ga
       picker.close()
       void begin(button.dataset.playChoose as CatName)
     })
+  })
+  failure?.querySelector('[data-play-dismiss]')?.addEventListener('click', () => {
+    showFailure(false)
+    start.focus({ preventScroll: true })
   })
   picker.querySelector('[data-play-cancel]')?.addEventListener('click', () => picker.close())
   desktop.addEventListener('change', sync)

@@ -55,11 +55,14 @@ export function platformUnder<P extends Platform>(platforms: P[], x: number, y: 
   return platforms.find(platform => Math.abs(platform.top - y) < 1 && over(platform, x))
 }
 
+// Where the cat is when holding the post. On narrow windows the post is closer
+// to the edge than the cat can walk.
+export const postHold = (world: World) => Math.max(world.post, CAT_WIDTH / 2)
+
 export function step(cat: Cat, input: Input, world: World, dt: number): Cat {
   const x = clamp(cat.x + input.direction * WALK_SPEED * dt, CAT_WIDTH / 2, world.width - CAT_WIDTH / 2)
   const next: Cat = { ...cat, x, facing: input.direction || cat.facing }
-  // On narrow windows the post is closer to the edge than the cat can walk.
-  const hold = Math.max(world.post, CAT_WIDTH / 2)
+  const hold = postHold(world)
   const atPost = Math.abs(x - hold) <= POST_REACH
   const grabs = input.up && atPost && cat.y >= world.ceiling
 
@@ -68,7 +71,8 @@ export function step(cat: Cat, input: Input, world: World, dt: number): Cat {
     // Stepping off gives a small hop, which forgives stopping just below a ledge.
     if (!atPost) return { ...next, mode: 'air', vy: -HOP_SPEED }
     const y = clamp(cat.y + (Number(input.down) - Number(input.up)) * CLIMB_SPEED * dt, world.ceiling, world.floor)
-    return { ...next, y, vy: 0, mode: y >= world.floor ? 'ground' : 'climb' }
+    // Only climbing down ends on the floor: a tap of Up there must keep hold.
+    return { ...next, y, vy: 0, mode: input.down && y >= world.floor ? 'ground' : 'climb' }
   }
 
   if (cat.mode === 'ground') {

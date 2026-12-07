@@ -153,6 +153,8 @@
     "hudLabel": "Game controls",
     "controls": "Arrows or WASD: move · Space: jump · E: open · Climb the post to go up · Esc: exit",
     "prompt": "E: open",
-    "found": "Found"
+    "found": "Found",
+    "loadError": "The game could not load. Reload the page and try again.",
+    "close": "Close"
   }
 }

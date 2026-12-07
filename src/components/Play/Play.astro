@@ -29,6 +29,11 @@ const cats = ['fluffy', 'tuxedo'] as const
     <span class={styles.play__sprite} />
   </div>
 
+  <div class={styles.play__hud} role="alert" data-play-error hidden>
+    <p class={styles.play__controls}>{t('play.loadError')}</p>
+    <button type="button" class={styles.play__button} data-play-dismiss>{t('play.close')}</button>
+  </div>
+
   <div class={styles.play__hud} role="group" aria-label={t('play.hudLabel')} data-play-hud hidden>
     <p class={styles.play__controls}>{t('play.controls')}</p>
     <button type="button" class={styles.play__button} data-play-exit>{t('play.exit')}</button>

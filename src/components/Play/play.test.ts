@@ -27,8 +27,9 @@ const key = (code: string, target: EventTarget = document.body, init: KeyboardEv
 beforeEach(() => {
   document.body.innerHTML = `
     <main data-portfolio>
-      <header data-header data-hidden-class="header--hidden"></header>
+      <header data-header data-hidden-class="header--hidden"><a data-nav href="#work">Projects</a></header>
       <section id="work">
+        <div data-platform data-section-title></div>
         <article data-platform data-find="project-nout"><a href="/projects/nout/">Nout</a></article>
       </section>
       <div data-lane="tuxedo"></div>
@@ -39,6 +40,7 @@ beforeEach(() => {
           <button data-play-choose="tuxedo">Tuxedo</button>
           <button data-play-cancel>Cancel</button>
         </dialog>
+        <div data-play-error hidden><button data-play-dismiss>Close</button></div>
         <div data-play-post hidden></div>
         <div data-play-actor hidden><span data-play-prompt hidden></span></div>
         <div data-play-hud hidden><button data-play-exit>Exit</button></div>
@@ -108,6 +110,10 @@ describe('offering play mode', () => {
     await vi.waitFor(() => expect($('[data-play-start]').hidden).toBe(false))
     expect($('[data-play-actor]').hidden).toBe(true)
     expect(error).toHaveBeenCalledOnce()
+    expect($('[data-play-error]').hidden).toBe(false)
+    expect(document.activeElement).toBe($('[data-play-start]'))
+    $('[data-play-dismiss]').click()
+    expect($('[data-play-error]').hidden).toBe(true)
     error.mockRestore()
   })
 
@@ -193,5 +199,50 @@ describe('playing', () => {
     vi.mocked(container.scrollTo).mockClear()
     advance(30)
     expect(container.scrollTo).not.toHaveBeenCalled()
+  })
+
+  it('leaves modified clicks on in-page links to the browser', () => {
+    startGame(container, 'fluffy', () => {})
+    const prevented: boolean[] = []
+    // Runs after the game's own handler; also stops jsdom from navigating.
+    const record = (event: Event) => {
+      prevented.push(event.defaultPrevented)
+      event.preventDefault()
+    }
+    document.addEventListener('click', record)
+    for (const init of [{ metaKey: true }, { ctrlKey: true }, { shiftKey: true }, {}]) {
+      $('[data-nav]').dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, ...init }))
+    }
+    document.removeEventListener('click', record)
+    expect(prevented).toEqual([false, false, false, true])
+  })
+
+  it('grabs the post on a very quick tap and stays on it when the page is resized', () => {
+    const title = $('[data-section-title]')
+    let left = 0
+    title.getBoundingClientRect = () => ({ top: 900, bottom: 900, left, right: left }) as DOMRect
+    $('article').getBoundingClientRect = () => ({ top: 200, bottom: 300, left: 0, right: 500 }) as DOMRect
+    Object.defineProperty($('header'), 'offsetHeight', { value: 100 })
+    Object.defineProperty(container, 'clientWidth', { value: 1200 })
+    Object.defineProperty(container, 'scrollHeight', { value: 2000 })
+    const release = (code: string) => window.dispatchEvent(new KeyboardEvent('keyup', { code }))
+    const actor = $('[data-play-actor]')
+
+    startGame(container, 'fluffy', () => {})
+    advance(60)
+    key('ArrowLeft')
+    advance(10)
+    release('ArrowLeft')
+    key('ArrowUp')
+    release('ArrowUp')
+    advance(1)
+    expect(actor.dataset.mode).toBe('climb')
+
+    left = 300
+    window.dispatchEvent(new Event('resize'))
+    advance(5)
+    expect(actor.dataset.mode).toBe('climb')
+    // The post is 24px left of the content; the cat is 80px wide.
+    expect(actor.style.transform).toContain('translate(236px')
   })
 })

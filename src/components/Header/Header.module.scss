@@ -119,8 +119,9 @@
         }
 
         &__navLink {
+            @include pixel-frame;
             padding: space(sm);
-            border: 2px solid color(border);
+            background-color: color(surface-muted);
             text-align: center;
             white-space: nowrap;
         }

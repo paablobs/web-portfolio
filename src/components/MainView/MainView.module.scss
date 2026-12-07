@@ -58,13 +58,22 @@
     // covering the text.
     &__sectionTitleLine {
         flex: 1;
-        height: 4px;
+        height: space(xs);
         margin-top: space(sm2);
         background: repeating-linear-gradient(90deg, color(border) 0 12px, transparent 12px 16px);
 
         @media (forced-colors: active) {
             background: CanvasText;
         }
+    }
+
+    // Project pages have a button here, so the line runs through its middle.
+    &__sectionTitle--link {
+        align-items: center;
+    }
+
+    &__sectionTitle--link &__sectionTitleLine {
+        margin-top: 0;
     }
 
     &__toTopButton {

@@ -71,6 +71,13 @@ describe('cat movement', () => {
     expect(step(near, { ...idle, up: true, upPressed: true }, narrow, 1 / 60)).toMatchObject({ mode: 'climb', x: 40 })
   })
 
+  it('keeps hold after a tap of Up on the floor, and stands again on Down', () => {
+    const grounded: Cat = { ...standing, x: 40, y: 900 }
+    const tapped = run(grounded, 10, {}, { up: true, upPressed: true })
+    expect(tapped.mode).toBe('climb')
+    expect(run(tapped, 1, { down: true })).toMatchObject({ y: 900, mode: 'ground' })
+  })
+
   it('steps off the post onto a ledge slightly above the cat', () => {
     const hanging: Cat = { x: 40, y: 320, vy: 0, facing: 1, mode: 'climb' }
     const landed = run(run(hanging, 12, { direction: 1 }), 40)

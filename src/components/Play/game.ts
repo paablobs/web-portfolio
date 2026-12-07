@@ -2,7 +2,7 @@
 // It moves a sprite over the real page: platforms are elements marked with
 // `data-platform`, and the content itself is never changed.
 
-import { CAT_HEIGHT, CAT_WIDTH, platformUnder, step, type Cat, type Input, type Platform, type World } from './physics'
+import { CAT_HEIGHT, CAT_WIDTH, platformUnder, postHold, step, type Cat, type Input, type Platform, type World } from './physics'
 
 export type CatName = 'fluffy' | 'tuxedo'
 
@@ -165,7 +165,8 @@ export function startGame(container: HTMLElement, name: CatName, onExit: () => v
     const direction = (Number(actions.has('right')) - Number(actions.has('left'))) as Input['direction']
     const input: Input = {
       direction,
-      up: actions.has('up'),
+      // A tap shorter than a frame is released before it is seen as held.
+      up: actions.has('up') || pressed.up,
       down: actions.has('down'),
       jumpPressed: pressed.jump,
       upPressed: pressed.up,
@@ -280,6 +281,8 @@ export function startGame(container: HTMLElement, name: CatName, onExit: () => v
   }, { signal, passive: true })
 
   container.addEventListener('click', event => {
+    // Ctrl, Cmd, Shift or Alt clicks belong to the browser: new tab, new window.
+    if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
     const link = (event.target as Element).closest('a')
     // The root address renders the same page as its canonical /en/ one.
     const canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]')
@@ -298,6 +301,8 @@ export function startGame(container: HTMLElement, name: CatName, onExit: () => v
     measure()
     const ledge = world.platforms.find(item => item.element === element)
     if (ledge) cat = { ...cat, x: Math.min(Math.max(cat.x, ledge.left), ledge.right), y: ledge.top }
+    // The post moves with the page, and a climbing cat moves with it.
+    if (cat.mode === 'climb') cat = { ...cat, x: postHold(world) }
     cat = { ...cat, y: Math.min(cat.y, world.floor) }
     draw()
   }

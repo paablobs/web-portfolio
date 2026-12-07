@@ -153,6 +153,8 @@
     "hudLabel": "Controles del juego",
     "controls": "Flechas o WASD: moverse · Espacio: saltar · E: abrir · Trepar el poste para subir · Esc: salir",
     "prompt": "E: abrir",
-    "found": "Visto"
+    "found": "Visto",
+    "loadError": "No se pudo cargar el juego. Recargar la página y volver a intentar.",
+    "close": "Cerrar"
   }
 }
