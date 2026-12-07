@@ -51,6 +51,7 @@ $cat-height: 68px;
         @include pixel-button;
         flex: 1;
         flex-direction: column;
+        padding: space(sm) space(sm2);
         gap: space(sm);
     }
 

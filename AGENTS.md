@@ -127,7 +127,7 @@ Always import the token file at the top of every `.module.scss`:
 | Font weight | `font-weight($key)` | `_typography.module.scss`|
 | Font family | `$base-font`, `$pixel-font` | `_typography.module.scss` |
 
-**Pixel art:** corners are square. Use `@include pixel-frame` for panels and `@include pixel-button` for actions (both in `_index.module.scss`) instead of borders and radii. `$pixel-font` (Jersey 10, one weight: use `font-weight(regular)`) is for headings, navigation and buttons; paragraphs and chips stay in `$base-font`. `forced-colors` rules may use CSS system colors such as `CanvasText`.
+**Pixel art:** corners are square. Use `@include pixel-frame` for panels and `@include pixel-button` for actions (both in `_index.module.scss`) instead of borders and radii. The frame is made of background images: set fills with `background-color`, never the `background` shorthand, and do not stack `box-shadow` frames, which made WebKit scrolling four times slower. `$pixel-font` (Jersey 10, one weight: use `font-weight(regular)`) is for headings, navigation and buttons; paragraphs and chips stay in `$base-font`. `forced-colors` rules may use CSS system colors such as `CanvasText`.
 
 **Exceptions:** large layout values with no token equivalent (e.g. `400px`, `1100px`, `clamp(...)`) may be written as-is.
 

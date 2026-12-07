@@ -75,7 +75,7 @@
         @include pixel-button;
         min-width: 96px;
         // Fits the four actions on one row at 1024px.
-        padding: space(sm) space(sm2);
+        padding: space(sm);
     }
 
     // The first action is the main one.
