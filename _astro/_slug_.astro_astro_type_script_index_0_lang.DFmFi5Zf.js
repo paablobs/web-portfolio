@@ -1,0 +1,1 @@
+import{t as e}from"./navigation.CLRFRpe1.js";var t=document.querySelector(`[data-portfolio]`);t&&e(t);
