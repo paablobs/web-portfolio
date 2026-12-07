@@ -35,6 +35,9 @@ $steps-per-walk: 24;
     &__lane {
         width: 360px;
         min-width: 0;
+        // The translated path is wider than its lane; without this the page
+        // gains a horizontal scrollbar.
+        overflow-x: clip;
     }
 
     // The path is one cat narrower than the lane, so translating it by its
