@@ -1,0 +1,208 @@
+@use '../../styles/index.module' as *;
+
+// Matches CAT_WIDTH and CAT_HEIGHT in physics.ts.
+$cat-width: 80px;
+$cat-height: 68px;
+
+.play {
+    &__start {
+        @include pixel-button(color(accent), color(primary));
+        padding: space(xs) space(sm2);
+        font-size: font-size(lg);
+        white-space: nowrap;
+    }
+
+    &__picker {
+        @include pixel-frame(color(accent));
+        max-width: 400px;
+        padding: space(lg);
+        background-color: color(surface);
+        color: color(text);
+        text-align: center;
+
+        &::backdrop {
+            background-color: rgba(color(shadow), 0.72);
+        }
+    }
+
+    &__pickerTitle {
+        margin: 0;
+        color: color(accent);
+        font-family: $pixel-font;
+        font-size: font-size(xxl);
+        font-weight: font-weight(regular);
+    }
+
+    &__pickerText {
+        margin: space(sm) 0 space(lg);
+        font-family: $base-font;
+        font-size: font-size(sm);
+        line-height: line-height(normal);
+    }
+
+    &__choices {
+        display: flex;
+        justify-content: center;
+        gap: space(lg);
+        margin-bottom: space(lg);
+    }
+
+    &__choice {
+        @include pixel-button;
+        flex: 1;
+        flex-direction: column;
+        padding: space(sm) space(sm2);
+        gap: space(sm);
+    }
+
+    &__button {
+        @include pixel-button;
+        padding: space(xs) space(sm2);
+        font-size: font-size(lg);
+    }
+
+    &__sprite {
+        display: block;
+        width: $cat-width;
+        height: $cat-height;
+        background-repeat: no-repeat;
+        background-size: 500% 100%;
+    }
+
+    &__sprite--fluffy,
+    &__actor[data-cat='fluffy'] &__sprite {
+        background-image: url('../../assets/cats/fluffy.png');
+    }
+
+    &__sprite--tuxedo,
+    &__actor[data-cat='tuxedo'] &__sprite {
+        background-image: url('../../assets/cats/tuxedo.png');
+        // Keeps the black fur readable against the dark page.
+        filter: drop-shadow(0 0 1px color(text-muted));
+    }
+
+    &__actor {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: $cat-width;
+        height: $cat-height;
+        // Under the header (200), over the page and back-to-top (100).
+        z-index: 150;
+        pointer-events: none;
+
+        &[data-pose='step'] .play__sprite {
+            background-position-x: 25%;
+        }
+
+        &[data-pose='crouch'] .play__sprite {
+            background-position-x: 50%;
+        }
+
+        &[data-pose='sleep'] .play__sprite {
+            background-position-x: 100%;
+        }
+
+        &[data-facing='left'] .play__sprite {
+            transform: scaleX(-1);
+        }
+
+        // The side view, turned head-up, reads as climbing.
+        &[data-mode='climb'] .play__sprite {
+            transform: rotate(-90deg);
+        }
+    }
+
+    &__prompt {
+        @include pixel-frame(color(accent), 2px);
+        position: absolute;
+        // Centred over the cat, with room for a label wider than it.
+        bottom: $cat-height;
+        left: -80px;
+        right: -80px;
+        width: max-content;
+        margin: 0 auto;
+        padding: 0 space(sm);
+        background-color: color(surface);
+        color: color(active);
+        font-family: $pixel-font;
+        font-size: font-size(lg);
+        white-space: nowrap;
+    }
+
+    // A rope-wrapped scratching post. Its width is centred on the x it is
+    // translated to.
+    &__post {
+        position: absolute;
+        top: 0;
+        left: -1 * space(sm);
+        width: space(md);
+        z-index: 1;
+        pointer-events: none;
+        background: repeating-linear-gradient(180deg, color(accent) 0 8px, color(border) 8px 12px);
+        box-shadow: inset 4px 0 0 rgba(color(shadow), 0.32);
+
+        // High-contrast modes drop gradients, which would leave nothing to climb.
+        @media (forced-colors: active) {
+            background: CanvasText;
+        }
+    }
+
+    &__hud {
+        @include pixel-frame;
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: space(md);
+        margin: 0 auto;
+        z-index: 300;
+        display: flex;
+        align-items: center;
+        gap: space(md);
+        box-sizing: border-box;
+        width: max-content;
+        max-width: calc(100% - 160px);
+        padding: space(xs) space(md);
+        background-color: color(surface);
+    }
+
+    &__controls {
+        margin: 0;
+        color: color(text);
+        font-family: $base-font;
+        font-size: font-size(xs);
+        line-height: line-height(normal);
+    }
+}
+
+// Stamp on everything the cat has reached.
+:global([data-found]) {
+    position: relative;
+
+    &::after {
+        content: attr(data-found);
+        position: absolute;
+        top: -1 * space(sm2);
+        right: space(sm);
+        padding: 0 space(sm);
+        background-color: color(accent);
+        color: color(background);
+        font-family: $pixel-font;
+        font-size: font-size(md);
+        font-weight: font-weight(regular);
+        line-height: line-height(snug);
+        text-transform: uppercase;
+    }
+}
+
+// A section title has padding above its line: keep the stamp on the line.
+:global([data-section-title][data-found])::after {
+    top: space(xl);
+    right: 0;
+}
+
+:global([data-portfolio][data-playing]) {
+    scroll-behavior: auto;
+    overflow-x: hidden;
+    outline: none;
+}

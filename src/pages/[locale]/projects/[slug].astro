@@ -20,7 +20,7 @@ const path = `projects/${project.slug}`
     <Header locale={locale} path={path} />
     <section class={styles.container__section}>
       <div class={styles.container__sectionInner}>
-        <div class={styles.container__sectionTitle}>
+        <div class:list={[styles.container__sectionTitle, styles['container__sectionTitle--link']]}>
           <a class={projectStyles.work__link} href={`${localizedPath(import.meta.env.BASE_URL, locale)}#work`}>{t('work.backToProjects')}</a>
           <div class={styles.container__sectionTitleLine} />
         </div>

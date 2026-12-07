@@ -2,9 +2,9 @@
 import styles from './Cats.module.scss'
 ---
 
-<div class={styles.cats} aria-hidden="true">
+<div class={styles.cats} aria-hidden="true" data-play-floor>
   {['fluffy', 'tuxedo'].map(name => (
-    <div class={`${styles.cats__lane} ${styles[`cats__lane--${name}`]}`}>
+    <div class={`${styles.cats__lane} ${styles[`cats__lane--${name}`]}`} data-lane={name}>
       <div class={styles.cats__path}>
         <div class={styles.cats__sprite} />
       </div>

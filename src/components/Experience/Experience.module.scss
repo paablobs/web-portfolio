@@ -7,16 +7,16 @@
     position: relative;
     display: flex;
     flex-direction: column;
-    gap: space(xl);
+    gap: space(xl2);
 
     &::before {
       content: '';
       position: absolute;
-      left: 5px;
-      top: 12px;
-      bottom: 12px;
-      width: 1px;
-      background-color: color(border);
+      left: space(xs);
+      top: space(sm2);
+      bottom: space(sm2);
+      width: space(xs);
+      background: repeating-linear-gradient(180deg, color(border) 0 8px, transparent 8px 12px);
     }
   }
 
@@ -31,18 +31,20 @@
     position: absolute;
     left: 0;
     top: 10px;
-    width: 11px;
-    height: 11px;
-    border-radius: 50%;
+    width: space(sm2);
+    height: space(sm2);
+    box-sizing: border-box;
     background-color: color(background);
-    border: 1px solid color(text);
+    border: 4px solid color(accent);
     flex-shrink: 0;
   }
 
   &__card {
+    @include pixel-frame;
     flex: 1;
-    border-bottom: 1px solid color(border);
-    padding: 0 0 space(xl);
+    min-width: 0;
+    padding: space(lg);
+    background-color: color(surface);
     display: flex;
     flex-direction: column;
     gap: space(md);
@@ -70,9 +72,9 @@
 
   &__title {
     margin: 0;
-    font-family: $base-font;
-    font-size: font-size(xl);
-    font-weight: font-weight(bold);
+    font-family: $pixel-font;
+    font-size: font-size(xxl);
+    font-weight: font-weight(regular);
     color: color(active);
   }
 
@@ -114,16 +116,15 @@
     flex-direction: column;
     gap: space(sm);
     padding: space(md);
-    border-left: 2px solid color(primary-soft);
-    border-radius: radius(sm);
-    background-color: color(surface);
+    border-left: 4px solid color(accent);
+    background-color: color(surface-muted);
   }
 
   &__highlightsLabel {
     color: color(active);
-    font-family: $base-font;
-    font-size: font-size(sm);
-    font-weight: font-weight(bold);
+    font-family: $pixel-font;
+    font-size: font-size(lg);
+    font-weight: font-weight(regular);
     line-height: line-height(normal);
     text-transform: uppercase;
   }
@@ -140,17 +141,16 @@
   &__stackList {
     display: flex;
     flex-wrap: wrap;
-    gap: space(sm);
+    gap: space(sm2);
     padding: 0;
     margin: 0;
     list-style: none;
   }
 
   &__stackItem {
+    @include pixel-frame(color(border), 2px, transparent);
     padding: space(xs) space(sm);
-    border: 1px solid color(border);
-    border-radius: radius(sm);
-    background: color(surface-muted);
+    background-color: color(surface-muted);
     font-family: $base-font;
     font-size: font-size(sm);
     font-weight: font-weight(medium);
@@ -166,6 +166,10 @@
 
     &__item {
       padding-left: space(lg);
+    }
+
+    &__card {
+      padding: space(md);
     }
   }
 }

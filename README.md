@@ -4,4 +4,4 @@ Bilingual (English and Spanish) portfolio for Pablo Bessone, a full stack develo
 
 The homepage separates professional experience from technologies explored in personal projects. Each featured project also has a case study that documents implementation, tradeoffs, testing and limitations.
 
-It is a static site built with Astro, React, TypeScript and SCSS Modules, and it works without JavaScript.
+It is a static site built with Astro, React, TypeScript and SCSS Modules, and it works without JavaScript. The design is pixel art, and on desktop visitors can choose to explore it by controlling a cat.

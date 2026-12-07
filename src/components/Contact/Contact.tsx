@@ -10,7 +10,7 @@ const Contact = ({ language }: ContactProps) => {
     const { t } = translate(language)
 
     return (
-        <div className={styles.contact}>
+        <div className={styles.contact} data-platform data-find='contact'>
             <p className={styles.contact__title}>{t('contact.tagline')}</p>
             <div className={styles.contact__actions}>
                 <a className={styles.contact__link} href={`mailto:${EMAIL}`}>

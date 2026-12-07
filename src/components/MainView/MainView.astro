@@ -6,6 +6,8 @@ import Experience from '../Experience/Experience'
 import Work from '../Work/Work'
 import Contact from '../Contact/Contact'
 import Cats from '../Cats/Cats.astro'
+import Play from '../Play/Play.astro'
+import PlayButton from '../Play/PlayButton.astro'
 import styles from './MainView.module.scss'
 import { languages, translate, type Locale } from '../../i18n'
 
@@ -22,24 +24,31 @@ const sections = [
 ---
 
 <main id="top" class={styles.container} data-portfolio>
-  <Header locale={locale} />
+  <Header locale={locale}>
+    <PlayButton slot="controls" language={language} />
+  </Header>
   <section class={styles.container__section}>
     <div class={styles.container__sectionInner}><Summary language={language} /></div>
   </section>
   {sections.map(({ id, title, Component }) => (
     <section id={id} class={styles.container__section}>
       <div class={styles.container__sectionInner}>
-        <div class={styles.container__sectionTitle}><span>{t(title)}</span><div class={styles.container__sectionTitleLine} /></div>
+        <div class={styles.container__sectionTitle} data-platform data-section-title data-find={`section-${id}`}><span>{t(title)}</span><div class={styles.container__sectionTitleLine} data-surface /></div>
         <Component language={language} />
         {id === 'contact' && <Cats />}
       </div>
     </section>
   ))}
   <a href="#top" class={styles.container__toTopButton} aria-label={t('mainView.scrollToTopLabel')} data-to-top hidden>{t('mainView.scrollToTop')}</a>
+  <Play language={language} />
 </main>
 
 <script>
   import { initializeNavigation } from './navigation'
+  import { initializePlay } from '../Play/play'
   const portfolio = document.querySelector<HTMLElement>('[data-portfolio]')
-  if (portfolio) initializeNavigation(portfolio)
+  if (portfolio) {
+    initializeNavigation(portfolio)
+    initializePlay(portfolio)
+  }
 </script>

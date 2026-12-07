@@ -26,7 +26,9 @@ export function initializeNavigation(container: HTMLElement) {
     const delta = top - lastSignificantTop
     if (toTop) toTop.hidden = top <= 480
     const setHidden = (hidden: boolean) => {
-      if (header?.dataset.hiddenClass) header.classList.toggle(header.dataset.hiddenClass, hidden)
+      // The play camera scrolls constantly, so the header stays put meanwhile.
+      const playing = 'playing' in container.dataset
+      if (header?.dataset.hiddenClass) header.classList.toggle(header.dataset.hiddenClass, hidden && !playing)
     }
     if (top <= 0) {
       setHidden(false)
