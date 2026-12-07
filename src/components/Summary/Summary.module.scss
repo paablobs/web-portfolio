@@ -29,20 +29,21 @@
     }
 
     &__eyebrow {
-        color: color(text-muted);
-        font-family: $base-font;
-        font-size: font-size(md2);
-        font-weight: font-weight(medium);
+        color: color(accent);
+        font-family: $pixel-font;
+        font-size: font-size(xl);
+        font-weight: font-weight(regular);
         line-height: line-height(normal);
     }
 
     &__title {
         margin: 0;
         color: color(active);
-        font-family: $base-font;
+        font-family: $pixel-font;
         font-size: font-size(xl4);
-        font-weight: font-weight(bold);
+        font-weight: font-weight(regular);
         line-height: line-height(tight);
+        text-shadow: 4px 4px 0 color(primary-soft);
     }
 
     &__description {
@@ -71,71 +72,35 @@
     }
 
     &__link {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
+        @include pixel-button;
         min-width: 96px;
-        padding: space(sm) space(md);
-        border: 1px solid color(border);
-        border-radius: radius(md);
-        background: linear-gradient(180deg, color(surface-muted) 0%, color(surface) 100%);
-        color: color(text);
-        font-family: $base-font;
-        font-size: font-size(md);
-        font-weight: font-weight(medium);
-        line-height: line-height(normal);
-        text-decoration: none;
-        transition:
-            color 160ms ease,
-            background 160ms ease,
-            border-color 160ms ease,
-            transform 160ms ease,
-            box-shadow 160ms ease;
-        box-shadow: 0 2px 0 color(background);
+        // Fits the four actions on one row at 1024px.
+        padding: space(sm) space(sm2);
+    }
 
-        &:hover,
-        &:focus-visible {
-            border-color: color(primary-soft);
-            background: linear-gradient(180deg, color(primary-soft) 0%, color(primary) 100%);
-            color: color(text-hover);
-            text-decoration: none;
-            transform: translateY(-1px);
-            box-shadow: 0 4px 0 color(background);
-        }
-
-        &:focus-visible {
-            outline: 2px solid color(active);
-            outline-offset: 2px;
-        }
-
-        &:active {
-            transform: translateY(0);
-            box-shadow: 0 1px 0 color(background);
-        }
+    // The first action is the main one.
+    &__link:first-child {
+        @include pixel-frame(color(accent));
     }
 
     &__avatar {
+        @include pixel-frame(color(border), 8px);
         width: 280px;
         height: 280px;
-        border: 1px solid color(border);
-        border-radius: 50%;
         object-fit: cover;
     }
 
     &__metaList {
         display: flex;
+        @include pixel-frame;
         flex-direction: column;
         gap: space(sm);
+        padding: space(sm2);
+        background-color: color(surface);
         color: color(text-muted);
         font-family: $base-font;
-        font-size: font-size(md);
+        font-size: font-size(sm);
         line-height: line-height(normal);
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-        &__link {
-            transition: none;
-        }
     }
 
     @media (max-width: 900px) {
@@ -167,7 +132,7 @@
             width: 100%;
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: space(sm);
+            gap: space(md);
         }
 
         &__link {

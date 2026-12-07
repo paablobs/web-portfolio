@@ -1,0 +1,9 @@
+---
+import styles from './Play.module.scss'
+import { translate, type Language } from '../../i18n'
+
+interface Props { language: Language }
+const { t } = translate(Astro.props.language)
+---
+
+<button type="button" class={styles.play__start} data-play-start hidden>{t('play.start')}</button>

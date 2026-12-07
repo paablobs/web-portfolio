@@ -79,7 +79,7 @@
     "nimvoImageAlt": "Nimvo cover: local personal finances in an encrypted file",
     "whatDayIsNextDescription": "A small React application that calculates the next day of the week, with a playful tone and a focused dark interface.",
     "whatDayIsNextImageAlt": "Preview of the What Day Is Next web application",
-    "webPortfolioDescription": "Bilingual portfolio rendered to static HTML with Astro and React. Localized routes, project case studies, metadata and automated navigation/build checks.",
+    "webPortfolioDescription": "Bilingual pixel art portfolio rendered to static HTML with Astro and React, with an optional desktop mode to explore it as a cat. Localized routes, case studies and automated checks.",
     "webPortfolioImageAlt": "Preview of the Web Portfolio",
     "sabotetrisDescription": "Tetris-style game with escalating chaos effects and local/global rankings. React, Excalibur.js and a Supabase/PostgreSQL backend with Edge Functions.",
     "sabotetrisImageAlt": "Preview of the Sabotetris game",
@@ -115,10 +115,10 @@
     },
     "web-portfolio": {
       "problem": ["Present professional experience and engineering projects in English and Spanish, with content that is available immediately and navigable without JavaScript."],
-      "architecture": ["Astro owns document metadata, localized routes and build output. React sections render at build time without hydrated islands; SCSS Modules share design tokens.", "A project catalog supplies cards, localized case-study routes and sitemap entries. A small browser script enhances the mobile menu, language links and scroll controls."],
-      "decisions": ["Static rendering keeps the content independent of client-side React startup. The existing root URL remains available and points canonically to the English version.", "Language selection links to the equivalent localized page. Existing project URLs remain available even when they are no longer featured on the homepage."],
-      "quality": ["Vitest tests cover menu behavior, Escape handling, scroll thresholds, reduced motion and language-link fragments.", "Generated-HTML checks inspect localized content, canonical and alternate URLs, images, internal links, absence of public CV files and download links, case studies, sitemap entries and the absence of hydrated React islands."],
-      "limitations": ["Content updates require a rebuild. There is no CMS or contact-form backend; contact is through email and professional profile links.", "Project descriptions and test configurations are documented in the source repositories. This site does not provide live test-run reports or usage analytics."]
+      "architecture": ["Astro owns document metadata, localized routes and build output. React sections render at build time without hydrated islands; SCSS Modules share design tokens.", "A project catalog supplies cards, localized case-study routes and sitemap entries. Small browser scripts enhance the mobile menu, language links and scroll controls.", "On desktop, an optional play mode moves a pixel cat over the page. Movement is written as pure functions, and the game code is loaded only after a visitor picks a cat."],
+      "decisions": ["Static rendering keeps the content independent of client-side React startup. The existing root URL remains available and points canonically to the English version.", "Language selection links to the equivalent localized page. Existing project URLs remain available even when they are no longer featured on the homepage.", "The game moves a sprite over the real HTML instead of redrawing the page on a canvas, so reading the content never depends on playing. The pixel art style uses its own SCSS mixins rather than a UI library."],
+      "quality": ["Vitest tests cover menu behavior, Escape handling, scroll thresholds, reduced motion, language-link fragments, and the movement, desktop gating and key handling of play mode.", "Generated-HTML checks inspect localized content, canonical and alternate URLs, images, internal links, absence of public CV files and download links, case studies, sitemap entries and the absence of hydrated React islands."],
+      "limitations": ["Content updates require a rebuild. There is no CMS or contact-form backend; contact is through email and professional profile links.", "Play mode needs a keyboard and a desktop-sized window. Phones and tablets get the pixel art design without it.", "Project descriptions and test configurations are documented in the source repositories. This site does not provide live test-run reports or usage analytics."]
     },
     "what-day-is-next": {
       "problem": ["Provide a small, playful interface for finding the next day of the week."],
@@ -141,5 +141,18 @@
     "sectionContact": "// Contact",
     "scrollToTop": "^",
     "scrollToTopLabel": "Back to top"
+  },
+  "play": {
+    "start": "Play with a cat",
+    "pickerTitle": "Choose your cat",
+    "pickerText": "Explore the portfolio as a cat. Everything stays readable if you would rather not play.",
+    "fluffy": "Fluffy",
+    "tuxedo": "Tuxedo",
+    "cancel": "Cancel",
+    "exit": "Exit",
+    "hudLabel": "Game controls",
+    "controls": "Arrows or WASD: move · Space: jump · E: open · Climb the post to go up · Esc: exit",
+    "prompt": "E: open",
+    "found": "Found"
   }
 }

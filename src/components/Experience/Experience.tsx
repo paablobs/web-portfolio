@@ -49,7 +49,7 @@ const Experience = ({ language }: ExperienceProps) => {
           return (
             <div key={exp.id} className={styles.experience__item}>
               <div className={styles.experience__dot} />
-              <div className={styles.experience__card}>
+              <div className={styles.experience__card} data-platform data-find={`experience-${exp.id}`}>
                 <div className={styles.experience__header}>
                   <span className={styles.experience__period}>{t(exp.periodKey)}</span>
                   <div className={styles.experience__headingGroup}>

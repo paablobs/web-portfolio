@@ -1,10 +1,22 @@
 @use '../../styles/index.module' as *;
 
+// One star per 320px tile; layering a few offsets scatters them.
+@function star($x, $y) {
+    @return radial-gradient(circle at $x $y, color(text-muted) 0 1px, transparent 2px);
+}
+
 .container {
+    position: relative;
     height: 100dvh;
-    background:
-        linear-gradient(180deg, rgba(color(background), 1) 0%, rgba(color(background), 0.96) 42%, rgba(color(primary), 0.72) 100%),
-        color(background);
+    // Hard colour stops give the sky its banded, low-colour look.
+    background-color: color(background);
+    background-image:
+        star(40px, 64px),
+        star(200px, 24px),
+        star(120px, 232px),
+        star(272px, 160px),
+        linear-gradient(180deg, transparent 0 55%, rgba(color(primary), 0.24) 55% 70%, rgba(color(primary), 0.48) 70% 85%, rgba(color(primary), 0.72) 85%);
+    background-size: 320px 320px, 320px 320px, 320px 320px, 320px 320px, 100% 100%;
     display: flex;
     flex-direction: column;
     scroll-behavior: smooth;
@@ -28,55 +40,44 @@
 
     &__sectionTitle {
         display: flex;
-        align-items: center;
+        align-items: flex-start;
         gap: space(md);
         padding: space(xl) 0 space(xl);
-        color: color(text-muted);
-        font-family: $base-font;
-        font-size: font-size(md2);
-        font-weight: font-weight(bold);
+        color: color(accent);
+        font-family: $pixel-font;
+        font-size: font-size(xxl);
+        font-weight: font-weight(regular);
+        line-height: line-height(snug);
 
         span {
             white-space: nowrap;
         }
     }
 
+    // Level with the top of the heading, so the cat can stand on it without
+    // covering the text.
     &__sectionTitleLine {
         flex: 1;
-        height: 1px;
-        background-color: color(border);
+        height: 4px;
+        margin-top: space(sm2);
+        background: repeating-linear-gradient(90deg, color(border) 0 12px, transparent 12px 16px);
+
+        @media (forced-colors: active) {
+            background: CanvasText;
+        }
     }
 
     &__toTopButton {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        text-decoration: none;
+        @include pixel-button;
         position: fixed;
         right: space(md);
         bottom: space(md);
         width: 48px;
         height: 48px;
-        border: 1px solid color(border);
-        border-radius: radius(md);
-        background-color: color(surface);
-        color: color(text);
-        font-family: $base-font;
-        font-size: font-size(lg);
-        line-height: line-height(tight);
-        cursor: pointer;
+        padding: 0;
+        box-sizing: border-box;
+        font-size: font-size(xl);
         z-index: 100;
-        transition:
-            background-color 140ms ease,
-            border-color 140ms ease,
-            color 140ms ease;
-
-        &:hover,
-        &:focus-visible {
-            background-color: color(text);
-            border-color: color(text);
-            color: color(background);
-        }
     }
 
     @media (max-width: 700px) {
@@ -96,12 +97,6 @@
     @media (max-width: 420px) {
         &__sectionTitleLine {
             display: none;
-        }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-        &__toTopButton {
-            transition: none;
         }
     }
 }

@@ -79,7 +79,7 @@
     "nimvoImageAlt": "Portada de Nimvo: finanzas personales locales en un archivo cifrado",
     "whatDayIsNextDescription": "Una pequeña aplicación React que calcula el próximo día de la semana, con un tono divertido y una interfaz oscura enfocada en una sola interacción.",
     "whatDayIsNextImageAlt": "Vista previa de la aplicación What Day Is Next",
-    "webPortfolioDescription": "Portfolio bilingüe generado como HTML estático con Astro y React. Rutas localizadas, casos de estudio, metadatos y comprobaciones automatizadas de navegación y build.",
+    "webPortfolioDescription": "Portfolio bilingüe en pixel art, generado como HTML estático con Astro y React, con un modo opcional en escritorio para recorrerlo como un gato. Rutas localizadas, casos de estudio y comprobaciones automatizadas.",
     "webPortfolioImageAlt": "Vista previa del portfolio web",
     "sabotetrisDescription": "Juego estilo Tetris con efectos de caos progresivos y rankings locales y globales. React, Excalibur.js y backend Supabase/PostgreSQL con Edge Functions.",
     "sabotetrisImageAlt": "Vista previa del juego Sabotetris",
@@ -115,10 +115,10 @@
     },
     "web-portfolio": {
       "problem": ["Presentar experiencia profesional y proyectos técnicos en español e inglés, con contenido disponible de inmediato y navegable sin JavaScript."],
-      "architecture": ["Astro gestiona metadatos, rutas localizadas y generación del sitio. Las secciones React se renderizan durante el build sin islas hidratadas; los SCSS Modules comparten tokens de diseño.", "Un catálogo de proyectos alimenta tarjetas, rutas de casos de estudio y sitemap. Un pequeño script mejora el menú móvil, los enlaces de idioma y los controles de desplazamiento."],
-      "decisions": ["El renderizado estático evita depender del arranque de React en el navegador para leer el contenido. La URL raíz existente se conserva y declara la versión inglesa como canónica.", "El selector de idioma enlaza a la página localizada equivalente. Las URLs de proyectos existentes siguen disponibles aunque dejen de destacarse en el inicio."],
-      "quality": ["Vitest comprueba el menú, Escape, umbrales de desplazamiento, movimiento reducido y fragmentos en enlaces de idioma.", "Las comprobaciones del HTML generado revisan contenido localizado, URLs canónicas y alternativas, imágenes, enlaces internos, ausencia de archivos públicos del CV y enlaces de descarga, casos de estudio, sitemap y ausencia de islas React hidratadas."],
-      "limitations": ["Actualizar contenido requiere recompilar. No hay CMS ni backend de formulario; el contacto se realiza por email y perfiles profesionales.", "Las descripciones y configuraciones de pruebas están documentadas en los repositorios. El sitio no ofrece reportes de ejecución de pruebas ni analítica de uso en vivo."]
+      "architecture": ["Astro gestiona metadatos, rutas localizadas y generación del sitio. Las secciones React se renderizan durante el build sin islas hidratadas; los SCSS Modules comparten tokens de diseño.", "Un catálogo de proyectos alimenta tarjetas, rutas de casos de estudio y sitemap. Pequeños scripts mejoran el menú móvil, los enlaces de idioma y los controles de desplazamiento.", "En escritorio, un modo de juego opcional mueve un gato en pixel art sobre la página. El movimiento está escrito como funciones puras y el código del juego se descarga solo después de elegir un gato."],
+      "decisions": ["El renderizado estático evita depender del arranque de React en el navegador para leer el contenido. La URL raíz existente se conserva y declara la versión inglesa como canónica.", "El selector de idioma enlaza a la página localizada equivalente. Las URLs de proyectos existentes siguen disponibles aunque dejen de destacarse en el inicio.", "El juego mueve un sprite sobre el HTML real en lugar de redibujar la página en un canvas, así leer el contenido nunca depende de jugar. El estilo pixel art usa mixins SCSS propios en lugar de una librería de componentes."],
+      "quality": ["Vitest comprueba el menú, Escape, umbrales de desplazamiento, movimiento reducido, fragmentos en enlaces de idioma, y el movimiento, la detección de escritorio y el manejo de teclas del modo de juego.", "Las comprobaciones del HTML generado revisan contenido localizado, URLs canónicas y alternativas, imágenes, enlaces internos, ausencia de archivos públicos del CV y enlaces de descarga, casos de estudio, sitemap y ausencia de islas React hidratadas."],
+      "limitations": ["Actualizar contenido requiere recompilar. No hay CMS ni backend de formulario; el contacto se realiza por email y perfiles profesionales.", "El modo de juego necesita teclado y una ventana de tamaño escritorio. En teléfonos y tablets se ve el diseño pixel art sin el juego.", "Las descripciones y configuraciones de pruebas están documentadas en los repositorios. El sitio no ofrece reportes de ejecución de pruebas ni analítica de uso en vivo."]
     },
     "what-day-is-next": {
       "problem": ["Ofrecer una pequeña interfaz lúdica para calcular el próximo día de la semana."],
@@ -141,5 +141,18 @@
     "sectionContact": "// Contacto",
     "scrollToTop": "^",
     "scrollToTopLabel": "Volver arriba"
+  },
+  "play": {
+    "start": "Jugar con un gato",
+    "pickerTitle": "¿Con qué gato jugar?",
+    "pickerText": "Para recorrer el portfolio como un gato. Todo el contenido se puede leer sin jugar.",
+    "fluffy": "Peludo",
+    "tuxedo": "Blanco y negro",
+    "cancel": "Cancelar",
+    "exit": "Salir",
+    "hudLabel": "Controles del juego",
+    "controls": "Flechas o WASD: moverse · Espacio: saltar · E: abrir · Trepar el poste para subir · Esc: salir",
+    "prompt": "E: abrir",
+    "found": "Visto"
   }
 }

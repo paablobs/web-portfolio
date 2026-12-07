@@ -1,4 +1,6 @@
 $base-font: 'JetBrains Mono', monospace;
+// Headings, navigation and buttons only: long paragraphs stay in $base-font.
+$pixel-font: 'Jersey 10', 'JetBrains Mono', monospace;
 
 $font-sizes: (
     xs: 12px,

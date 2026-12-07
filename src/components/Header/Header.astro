@@ -23,6 +23,7 @@ const navigation = [
       {navigation.map(item => <a href={`${path ? home : ''}#${item.hash}`} class={styles.header__navLink}>{t(item.label)}</a>)}
     </nav>
     <div class={styles.header__controls}>
+      <slot name="controls" />
       <button type="button" class={styles.header__menuToggle} aria-expanded="false" aria-controls="primary-navigation" data-menu-toggle>{t('header.menu')}</button>
       <a class={styles.header__langToggle} href={localizedPath(import.meta.env.BASE_URL, otherLocale, path)} hreflang={otherLocale} lang={otherLocale} aria-label={otherLocale === 'es' ? 'Ver en español' : 'View in English'} data-language-link>{locale.toUpperCase()}</a>
     </div>

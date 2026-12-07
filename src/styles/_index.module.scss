@@ -32,3 +32,63 @@
 @function line-height($key) {
   @return map.get($line-heights, $key);
 }
+
+// Notched pixel border drawn outside the box, with a hard drop shadow.
+// The transparent border keeps an outline visible in forced-colors mode.
+@mixin pixel-frame($edge: color(border), $size: 4px, $drop: color(shadow)) {
+  border: 2px solid transparent;
+  box-shadow:
+    0 (-$size) 0 0 $edge,
+    0 $size 0 0 $edge,
+    (-$size) 0 0 0 $edge,
+    $size 0 0 0 $edge,
+    0 ($size * 2) 0 0 $drop,
+    $size $size 0 0 $drop,
+    (-$size) $size 0 0 $drop;
+}
+
+@mixin pixel-button($edge: color(border), $fill: color(surface-muted)) {
+  @include pixel-frame($edge);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: space(sm) space(md);
+  background-color: $fill;
+  color: color(text);
+  font-family: $pixel-font;
+  font-size: font-size(xl);
+  font-weight: font-weight(regular);
+  line-height: line-height(snug);
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    transform 80ms steps(2),
+    background-color 80ms steps(2);
+
+  &:hover,
+  &:focus-visible {
+    background-color: color(primary-soft);
+    color: color(active);
+    text-decoration: none;
+    transform: translateY(-2px);
+  }
+
+  &:focus-visible {
+    outline: 2px solid color(accent);
+    outline-offset: 6px;
+  }
+
+  &:active {
+    transform: translateY(4px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+
+    &:hover,
+    &:focus-visible,
+    &:active {
+      transform: none;
+    }
+  }
+}

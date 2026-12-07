@@ -20,23 +20,23 @@ const Summary = ({ language }: SummaryProps) => {
                     <p className={styles.summary__description}>{t('summary.description')}</p>
                     <p className={styles.summary__availability}>{t('summary.availability')}</p>
                     <div className={styles.summary__actions}>
-                        <a href={`${localizedPath(import.meta.env.BASE_URL, locale)}#work`} className={styles.summary__link}>
+                        <a href={`${localizedPath(import.meta.env.BASE_URL, locale)}#work`} className={styles.summary__link} data-platform>
                             {t('summary.projects')}
                         </a>
-                        <a href={`mailto:${EMAIL}`} className={styles.summary__link}>
+                        <a href={`mailto:${EMAIL}`} className={styles.summary__link} data-platform>
                             {t('summary.email')}
                         </a>
-                        <a href={LINKEDIN_URL} target='_blank' rel='noopener noreferrer' className={styles.summary__link}>
+                        <a href={LINKEDIN_URL} target='_blank' rel='noopener noreferrer' className={styles.summary__link} data-platform>
                             {t('summary.linkedin')}
                         </a>
-                        <a href={GITHUB_URL} target='_blank' rel='noopener noreferrer' className={styles.summary__link}>
+                        <a href={GITHUB_URL} target='_blank' rel='noopener noreferrer' className={styles.summary__link} data-platform>
                             {t('summary.github')}
                         </a>
                     </div>
                 </div>
                 <div className={styles.summary__aside}>
                     <img className={styles.summary__avatar} src={profileImage.src} width={profileImage.width} height={profileImage.height} alt={t('summary.avatarAlt')} />
-                    <div className={styles.summary__metaList}>
+                    <div className={styles.summary__metaList} data-platform>
                         {ta('summary.techStack').map(item => <span key={item}>{item}</span>)}
                     </div>
                 </div>

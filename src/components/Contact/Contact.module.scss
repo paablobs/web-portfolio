@@ -1,7 +1,11 @@
 @use '../../styles/index.module' as *;
 
 .contact {
+	@include pixel-frame;
+	box-sizing: border-box;
 	width: 100%;
+	padding: space(lg);
+	background-color: color(surface);
 	display: flex;
 	flex-direction: column;
 	align-items: flex-start;
@@ -12,9 +16,9 @@
 		margin: 0;
 		color: color(text);
 		font-family: $base-font;
-		font-size: font-size(xl);
+		font-size: font-size(lg);
 		font-weight: font-weight(bold);
-		line-height: line-height(snug);
+		line-height: line-height(normal);
 	}
 
 	&__actions {
@@ -24,21 +28,10 @@
 	}
 
 	&__link {
+		@include pixel-button;
 		max-width: 100%;
-		color: color(text);
-		font-family: $base-font;
-		font-size: font-size(md);
-		font-weight: font-weight(medium);
-		line-height: line-height(normal);
-		text-decoration: none;
+		box-sizing: border-box;
 		overflow-wrap: anywhere;
-		transition: color 140ms ease;
-
-		&:hover,
-		&:focus-visible {
-			color: color(text-hover);
-			text-decoration: underline;
-		}
 	}
 
 	&__location {
@@ -48,15 +41,9 @@
 		line-height: line-height(normal);
 	}
 
-	@media (prefers-reduced-motion: reduce) {
-		&__link {
-			transition: none;
-		}
-	}
-
 	@media (max-width: 700px) {
 		&__title {
-			font-size: font-size(lg);
+			font-size: font-size(md);
 		}
 	}
 }

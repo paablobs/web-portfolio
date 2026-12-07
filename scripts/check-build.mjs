@@ -93,8 +93,14 @@ for (const file of files) {
       assert.equal(caseStudyLink?.getAttribute('href'), `${base}${locale}/projects/${slug}/`, file)
     }
     assert.ok(!document.querySelector(`a[href="${base}${locale}/projects/what-day-is-next/"]`), file)
+    // Play mode is revealed by script on desktop only.
+    const play = document.querySelector('[data-play-start]')
+    assert.ok(play?.hasAttribute('hidden'), `Play button must be present and hidden: ${file}`)
+    assert.equal(play.textContent, catalogs[locale].play.start, file)
+    assert.equal(document.querySelectorAll('[data-section-title]').length, 4, file)
   } else {
     assert.ok(document.querySelector('a[href$="#work"]'), file)
+    assert.equal(document.querySelector('[data-play-start]'), null, `Play is homepage only: ${file}`)
     const slug = file.split('/')[2]
     for (const section of caseStudySections) {
       const heading = document.getElementById(`case-${section}`)

@@ -18,12 +18,12 @@ const About = ({ language }: AboutProps) => {
 
     return (
         <div className={styles.about}>
-            <div className={styles.about__content}>
+            <div className={styles.about__content} data-platform data-find='about-story'>
                 {['text1', 'text2', 'text3', 'text4'].map(key => (
                     <p key={key} className={styles.about__text}>{t(`about.${key}`)}</p>
                 ))}
             </div>
-            <div className={styles.about__stack}>
+            <div className={styles.about__stack} data-platform data-find='about-skills'>
                 <h3 className={styles.about__stackTitle}>{t('about.stackTitle')}</h3>
                 {skillGroups.map(group => (
                     <div key={group.titleKey} className={styles.about__skillGroup}>

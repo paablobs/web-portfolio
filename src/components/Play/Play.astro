@@ -1,0 +1,36 @@
+---
+import styles from './Play.module.scss'
+import { translate, type Language } from '../../i18n'
+
+interface Props { language: Language }
+const { t } = translate(Astro.props.language)
+const cats = ['fluffy', 'tuxedo'] as const
+---
+
+<div data-play-root data-found-label={t('play.found')}>
+  <dialog class={styles.play__picker} aria-labelledby="play-picker-title" data-play-picker>
+    <h2 id="play-picker-title" class={styles.play__pickerTitle}>{t('play.pickerTitle')}</h2>
+    <p class={styles.play__pickerText}>{t('play.pickerText')}</p>
+    <div class={styles.play__choices}>
+      {cats.map(cat => (
+        <button type="button" class={styles.play__choice} data-play-choose={cat}>
+          <span class:list={[styles.play__sprite, styles[`play__sprite--${cat}`]]} aria-hidden="true" />
+          {t(`play.${cat}`)}
+        </button>
+      ))}
+    </div>
+    <button type="button" class={styles.play__button} data-play-cancel>{t('play.cancel')}</button>
+  </dialog>
+
+  <div class={styles.play__post} aria-hidden="true" data-play-post hidden />
+
+  <div class={styles.play__actor} aria-hidden="true" data-play-actor hidden>
+    <span class={styles.play__prompt} data-play-prompt hidden>{t('play.prompt')}</span>
+    <span class={styles.play__sprite} />
+  </div>
+
+  <div class={styles.play__hud} role="group" aria-label={t('play.hudLabel')} data-play-hud hidden>
+    <p class={styles.play__controls}>{t('play.controls')}</p>
+    <button type="button" class={styles.play__button} data-play-exit>{t('play.exit')}</button>
+  </div>
+</div>
