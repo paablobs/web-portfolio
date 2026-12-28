@@ -26,7 +26,7 @@ const path = `projects/${project.slug}`
         </div>
         <article class={projectStyles.work__card}>
           <div class={projectStyles.work__media}>
-            <img class={projectStyles.work__image} src={project.image.src} alt={t(project.altKey)} width={project.image.width} height={project.image.height} />
+            <img class={projectStyles.work__image} style={`view-transition-name: project-${project.slug}`} src={project.image.src} alt={t(project.altKey)} width={project.image.width} height={project.image.height} />
           </div>
           <div class={projectStyles.work__content}>
             <h1 class={projectStyles.work__title}>{project.title}</h1>

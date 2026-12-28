@@ -70,6 +70,7 @@
     ]
   },
   "work": {
+    "featuredLabel": "Proyectos destacados",
     "code": "Código fuente",
     "live": "Ver aplicación",
     "caseStudy": "Leer caso de estudio",

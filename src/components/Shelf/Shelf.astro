@@ -1,0 +1,23 @@
+---
+import { Image } from 'astro:assets'
+import styles from './Shelf.module.scss'
+import { featuredProjects } from '../../data/projects'
+import { languages, localizedPath, translate, type Locale } from '../../i18n'
+
+interface Props { locale: Locale }
+const { locale } = Astro.props
+const { t } = translate(languages[locale])
+---
+
+<nav class={styles.shelf} aria-label={t('work.featuredLabel')}>
+  <ul class={styles.shelf__list}>
+    {featuredProjects.map((project, index) => (
+      <li class={styles.shelf__item} style={`--i: ${index}`}>
+        <a class={styles.shelf__link} href={localizedPath(import.meta.env.BASE_URL, locale, `projects/${project.slug}`)} data-project={project.slug}>
+          <Image class={styles.shelf__image} src={project.image} alt="" width={530} height={320} fit="cover" loading="eager" />
+          <span class={styles.shelf__title}>{project.title}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</nav>

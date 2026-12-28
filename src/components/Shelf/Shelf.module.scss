@@ -1,0 +1,137 @@
+@use 'sass:list';
+@use '../../styles/index.module' as *;
+
+// Where each project lies before it is sorted: x, y, rotation and scale.
+$scattered: (
+    (18px, 4px, -7deg, 0.92),
+    (-26px, 34px, 5deg, 0.98),
+    (22px, -14px, -4deg, 0.9),
+    (-20px, 26px, 8deg, 0.94),
+);
+
+.shelf {
+    padding-bottom: space(xl);
+
+    &__list {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: space(lg);
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    &__item {
+        position: relative;
+
+        &:hover,
+        &:focus-within {
+            z-index: 1;
+        }
+    }
+
+    @each $place in $scattered {
+        &__item:nth-child(#{list.index($scattered, $place)}) {
+            --x: #{list.nth($place, 1)};
+            --y: #{list.nth($place, 2)};
+            --turn: #{list.nth($place, 3)};
+            --size: #{list.nth($place, 4)};
+        }
+    }
+
+    &__link {
+        @include pixel-frame;
+        display: block;
+        background-color: color(surface);
+        color: color(text);
+        text-decoration: none;
+
+        &:hover,
+        &:focus-visible {
+            @include pixel-frame(color(accent));
+            color: color(active);
+        }
+
+        &:focus-visible {
+            outline: 2px solid color(accent);
+            outline-offset: 6px;
+        }
+    }
+
+    &__image {
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 530 / 320;
+        object-fit: cover;
+    }
+
+    &__title {
+        display: block;
+        padding: space(sm) space(sm2);
+        font-family: $pixel-font;
+        font-size: font-size(xl);
+        font-weight: font-weight(regular);
+        line-height: line-height(tight);
+    }
+
+    @media (max-width: 900px) {
+        &__list {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: space(md);
+        }
+
+        &__title {
+            padding: space(sm);
+            font-size: font-size(lg);
+        }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        // They drop onto the page one by one.
+        &__link {
+            animation: shelf-land 500ms calc(var(--i) * 80ms + 200ms) cubic-bezier(0.2, 0.9, 0.3, 1) backwards;
+            transition: transform 160ms steps(4);
+
+            &:hover,
+            &:focus-visible {
+                transform: translateY(-4px);
+            }
+        }
+
+        // Without scroll-driven animations the row is simply sorted from the start.
+        @supports (animation-timeline: scroll()) {
+            &__item {
+                // Longhands on purpose: the CSS minifier folds the shorthand and the
+                // timeline into one declaration, which browsers reject.
+                animation-name: shelf-sort;
+                animation-timing-function: linear;
+                animation-fill-mode: both;
+                // Visible before any scrolling, so it follows the page from its top.
+                animation-timeline: scroll();
+                animation-range: calc(var(--i) * 3svh) calc(var(--i) * 3svh + 30svh);
+            }
+
+            // Stacked layouts start below the first screen: follow each item instead.
+            @media (max-width: 900px) {
+                &__item {
+                    animation-timeline: view();
+                    animation-range: entry 20% cover 50%;
+                }
+            }
+        }
+    }
+}
+
+@keyframes shelf-land {
+    from {
+        opacity: 0;
+        transform: translateY(-120px);
+    }
+}
+
+@keyframes shelf-sort {
+    from {
+        transform: translate(var(--x), var(--y)) rotate(var(--turn)) scale(var(--size));
+    }
+}

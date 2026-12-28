@@ -44,6 +44,11 @@
         font-weight: font-weight(regular);
         line-height: line-height(tight);
         text-shadow: 4px 4px 0 color(primary-soft);
+
+        // The name types itself, one block at a time.
+        @media (prefers-reduced-motion: no-preference) {
+            animation: summary-type 700ms steps(13) backwards;
+        }
     }
 
     &__description {
@@ -154,5 +159,16 @@
             width: 180px;
             height: 180px;
         }
+    }
+}
+
+// The negative insets leave room for the shadow and descenders.
+@keyframes summary-type {
+    from {
+        clip-path: inset(-8px 100% -8px 0);
+    }
+
+    to {
+        clip-path: inset(-8px -8px -8px 0);
     }
 }

@@ -39,6 +39,8 @@ src/
   layouts/Page.astro                   # document, metadata, global document styles
   components/MainView/MainView.astro   # portfolio sections and labels
   components/MainView/navigation.ts    # browser menu and scroll behavior
+  components/MainView/transitions.ts   # picks the image that travels between pages
+  components/Shelf/Shelf.astro         # featured projects under the introduction
   components/Header/Header.astro       # navigation and language links
   components/Play/Play.astro           # cat picker, cat, post and controls bar
   components/Play/PlayButton.astro     # Play button, slotted into the header
@@ -64,6 +66,16 @@ Each component lives in its own folder with a co-located `.module.scss`. No glob
 - Keep language selection as a link to the equivalent localized page. Content and project navigation must work without JavaScript.
 - `navigation.ts` owns the mobile menu, Escape handling, scroll-aware header, back-to-top control, and language-link fragments. Preserve reduced-motion behavior and the existing `data-*` hooks shared with Astro markup.
 - Do not restore the removed SPA entry files (`index.html`, `src/main.tsx`, `src/App.tsx`) or standalone `vite.config.ts`.
+
+## Motion
+
+No animation library: CSS scroll timelines, keyframes and cross-document view transitions. Content is never hidden waiting for a script or for scrolling.
+
+- `Shelf` shows the featured projects scattered and sorts them into a row on scroll: `scroll()` on wide screens, `view()` per item at 900px and below. Browsers without scroll timelines show the sorted row.
+- Images named `project-<slug>` travel between a card and its project page. Names must be unique in a page: `Work` holds them by default and `transitions.ts` moves the name to the clicked `data-project` element. Browsers without support navigate normally.
+- The experience line fills in and its dots light up with scroll; the title types itself on load.
+- Put every animation inside `prefers-reduced-motion: no-preference`, and animate only `transform`, `opacity` or `clip-path` (the timeline dots, which switch colour once, are the exception).
+- With `animation-timeline`, write `animation-name`, `animation-timing-function` and `animation-fill-mode` separately. The CSS minifier merges the `animation` shorthand with the timeline into a declaration browsers reject, which breaks only the production build. `test:static` checks for it.
 
 ## Play mode
 
@@ -102,9 +114,9 @@ After code changes, run lint, navigation tests, build, and `test:static`, in tha
 
 For navigation, language, layout, or styling changes, also check desktop and phone layouts. Verify the mobile menu, equivalent-page language links, project links, and content navigation without JavaScript.
 
-Vitest covers cumulative scroll movement, direction changes, the back-to-top threshold, reduced motion, menu navigation, Escape handling, and language-link fragments. For play mode it covers movement and collision, the desktop gate, on-demand loading, key capture, Escape, found marks and opening links. jsdom has no layout, so after changing page layout or the game, play it in a real browser at 1024px and wider, in both languages.
+Vitest covers which project image takes the transition name, cumulative scroll movement, direction changes, the back-to-top threshold, reduced motion, menu navigation, Escape handling, and language-link fragments. For play mode it covers movement and collision, the desktop gate, on-demand loading, key capture, Escape, found marks and opening links. jsdom has no layout, so after changing page layout or the game, play it in a real browser at 1024px and wider, in both languages.
 
-The current build has thirteen HTML pages and twelve canonical sitemap entries. Static checks validate all pages, aligned translation keys, localized content, metadata, local assets and fragments, absence of public CV files and download links, contact options, featured-project order, the hidden homepage Play button, all five case-study sections, project destinations, external-link attributes, absence of hydrated React islands, and the sitemap.
+The current build has thirteen HTML pages and twelve canonical sitemap entries. Static checks validate all pages, aligned translation keys, localized content, metadata, local assets and fragments, absence of public CV files and download links, contact options, featured-project order in the cards and the shelf, unique transition names, valid scroll timelines, the hidden homepage Play button, all five case-study sections, project destinations, external-link attributes, absence of hydrated React islands, and the sitemap.
 
 GitHub Actions (`.github/workflows/deploy.yml`) runs tests, build, and generated-page checks, then publishes `dist/` on pushes to `master`. Pull requests build and check without publishing. No server adapter or deployment service is required. Keep the output directory and the base path aligned with the workflow. If the hosting address changes, update `site` and `base` in `astro.config.mjs`, the portfolio live URL, and the expected URLs in the static checks. Do not commit generated `dist/` or `.astro/` files.
 
