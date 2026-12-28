@@ -52,4 +52,11 @@ const socialImage = image ? new URL(image, Astro.site) : undefined
   :root { color-scheme: dark; }
   * { scrollbar-color: rgba(255, 255, 255, 0.315) transparent; }
   [hidden] { display: none !important; }
+  /* Page changes: images named project-* travel between a card and its page. */
+  @media (prefers-reduced-motion: no-preference) {
+    @view-transition { navigation: auto; }
+  }
+  ::view-transition-group(*) { animation-duration: 400ms; }
+  ::view-transition-old(root),
+  ::view-transition-new(root) { animation-duration: 200ms; }
 </style>

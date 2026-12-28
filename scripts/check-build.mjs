@@ -92,6 +92,11 @@ for (const file of files) {
       const caseStudyLink = [...cards[index].querySelectorAll('a')].find(link => link.textContent === catalogs[locale].work.caseStudy)
       assert.equal(caseStudyLink?.getAttribute('href'), `${base}${locale}/projects/${slug}/`, file)
     }
+    const shelf = [...document.querySelectorAll(`nav[aria-label="${catalogs[locale].work.featuredLabel}"] a`)]
+    assert.deepEqual(shelf.map(link => link.getAttribute('href')), featuredSlugs.map(slug => `${base}${locale}/projects/${slug}/`), `Shelf order: ${file}`)
+    // Two elements sharing a name would cancel the page transition.
+    assert.deepEqual([...document.querySelectorAll('[style*="view-transition-name"]')].map(image => image.getAttribute('style')),
+      featuredSlugs.map(slug => `view-transition-name:project-${slug}`), file)
     assert.ok(!document.querySelector(`a[href="${base}${locale}/projects/what-day-is-next/"]`), file)
     // Play mode is revealed by script on desktop only.
     const play = document.querySelector('[data-play-start]')
@@ -133,6 +138,11 @@ for (const file of files) {
     }
   }
 }
+
+const css = [...readdirSync(dist, { recursive: true }).filter(file => file.endsWith('.css') || file.endsWith('.html'))]
+  .map(file => readFileSync(new URL(file, dist), 'utf8')).join('\n')
+assert.match(css, /animation-timeline:\s*scroll\(\)/, 'Missing scroll-driven animation')
+assert.doesNotMatch(css, /[{;]\s*animation:[^;}]*\b(scroll|view)\(/, 'The animation shorthand cannot hold a timeline: use longhands')
 
 const sitemap = new JSDOM(readFileSync(new URL('sitemap.xml', dist), 'utf8'), { contentType: 'application/xml' }).window.document
 const expectedUrls = ['en', 'es'].flatMap(locale => [

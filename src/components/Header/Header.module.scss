@@ -8,6 +8,8 @@
     position: sticky;
     top: 0;
     z-index: 200;
+    // Stays above the images that travel between pages.
+    view-transition-name: header;
     display: flex;
     align-items: center;
     padding: space(md) 0;

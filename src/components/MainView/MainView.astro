@@ -1,6 +1,7 @@
 ---
 import Header from '../Header/Header.astro'
 import Summary from '../Summary/Summary'
+import Shelf from '../Shelf/Shelf.astro'
 import About from '../About/About'
 import Experience from '../Experience/Experience'
 import Work from '../Work/Work'
@@ -28,7 +29,7 @@ const sections = [
     <PlayButton slot="controls" language={language} />
   </Header>
   <section class={styles.container__section}>
-    <div class={styles.container__sectionInner}><Summary language={language} /></div>
+    <div class={styles.container__sectionInner}><Summary language={language} /><Shelf locale={locale} /></div>
   </section>
   {sections.map(({ id, title, Component }) => (
     <section id={id} class={styles.container__section}>
@@ -45,10 +46,12 @@ const sections = [
 
 <script>
   import { initializeNavigation } from './navigation'
+  import { initializeProjectTransitions } from './transitions'
   import { initializePlay } from '../Play/play'
   const portfolio = document.querySelector<HTMLElement>('[data-portfolio]')
   if (portfolio) {
     initializeNavigation(portfolio)
+    initializeProjectTransitions(portfolio)
     initializePlay(portfolio)
   }
 </script>
