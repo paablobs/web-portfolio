@@ -34,7 +34,7 @@ const path = `projects/${project.slug}`
             <ul class={projectStyles.work__stackList}>{project.stack.map(tech => <li class={projectStyles.work__stackItem}>{tech}</li>)}</ul>
             <div class={projectStyles.work__actions}>
               <a class={projectStyles.work__link} href={project.codeUrl} target="_blank" rel="noopener noreferrer">{t('work.code')}</a>
-              <a class:list={[projectStyles.work__link, projectStyles['work__link--primary']]} href={project.liveUrl} target="_blank" rel="noopener noreferrer">{t('work.live')}</a>
+              {project.liveUrl && <a class:list={[projectStyles.work__link, projectStyles['work__link--primary']]} href={project.liveUrl} target="_blank" rel="noopener noreferrer">{t('work.live')}</a>}
             </div>
           </div>
         </article>
