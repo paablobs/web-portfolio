@@ -2,6 +2,7 @@
 
 .contact {
 	@include pixel-frame;
+	position: relative;
 	box-sizing: border-box;
 	width: 100%;
 	padding: space(lg);
@@ -32,6 +33,21 @@
 		max-width: 100%;
 		box-sizing: border-box;
 		overflow-wrap: anywhere;
+
+		// Fits every message, so the buttons beside it stay in place.
+		&--copy {
+			min-width: 192px;
+		}
+	}
+
+	// Read by screen readers only; the button shows the same message.
+	&__status {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+		white-space: nowrap;
 	}
 
 	&__location {

@@ -16,6 +16,16 @@ const Contact = ({ language }: ContactProps) => {
                 <a className={styles.contact__link} href={`mailto:${EMAIL}`}>
                     {EMAIL}
                 </a>
+                <button
+                    type='button'
+                    className={`${styles.contact__link} ${styles['contact__link--copy']}`}
+                    data-copy-email={EMAIL}
+                    data-copied-label={t('contact.copied')}
+                    data-failed-label={t('contact.copyFailed')}
+                    hidden
+                >
+                    {t('contact.copyEmail')}
+                </button>
                 <a href={LINKEDIN_URL} target='_blank' rel='noopener noreferrer' className={styles.contact__link}>
                     {t('contact.linkedin')}
                 </a>
@@ -23,6 +33,7 @@ const Contact = ({ language }: ContactProps) => {
                     {t('contact.github')}
                 </a>
             </div>
+            <span className={styles.contact__status} role='status' data-copy-status />
             <span className={styles.contact__location}>{t('contact.location')}</span>
         </div>
     )

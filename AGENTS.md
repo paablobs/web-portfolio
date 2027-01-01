@@ -41,6 +41,7 @@ src/
   components/MainView/navigation.ts    # browser menu and scroll behavior
   components/MainView/transitions.ts   # picks the image that travels between pages
   components/Shelf/Shelf.astro         # featured projects under the introduction
+  components/Contact/copyEmail.ts      # copy button for the email address
   components/Header/Header.astro       # navigation and language links
   components/Play/Play.astro           # cat picker, cat, post and controls bar
   components/Play/PlayButton.astro     # Play button, slotted into the header
@@ -101,7 +102,7 @@ No animation library: CSS scroll timelines, keyframes and cross-document view tr
 - Edit `src/locales/en.json` and `src/locales/es.json`, keeping their keys aligned. `translate(language)` provides `t(key)` for strings and `ta(key)` for arrays.
 - Projects live in `src/data/projects.ts`: slug, title, translation keys, stack, image, repository URL, live URL and a `featured` flag. The homepage features **Nout, Nimvo, Sabotetris and Web Portfolio**, in that order. What Day Is Next remains available at its existing detail URLs without appearing in the featured cards.
 - Each project needs `caseStudies.<slug>` paragraphs in both catalogs for `problem`, `architecture`, `decisions`, `quality` and `limitations`. Adding a catalog entry and its translations creates both detail pages and sitemap entries; `featured: true` also displays its card. The build checks list all expected slugs and the featured order explicitly; update both lists when changing the selection.
-- Contact destinations live in `src/constants.ts`. Profile and project images live in `src/assets/`.
+- Contact destinations live in `src/constants.ts`. The copy email button is `hidden` in the HTML and revealed by `copyEmail.ts` when the clipboard is available. Profile and project images live in `src/assets/`.
 - To add a language, extend `locales`, `languages`, and `translations` in `src/i18n.ts`, add its catalog, and update the alternate-language navigation, metadata, and static checks, which currently target English and Spanish.
 
 ### CV privacy
@@ -114,9 +115,9 @@ After code changes, run lint, navigation tests, build, and `test:static`, in tha
 
 For navigation, language, layout, or styling changes, also check desktop and phone layouts. Verify the mobile menu, equivalent-page language links, project links, and content navigation without JavaScript.
 
-Vitest covers which project image takes the transition name, cumulative scroll movement, direction changes, the back-to-top threshold, reduced motion, menu navigation, Escape handling, and language-link fragments. For play mode it covers movement and collision, the desktop gate, on-demand loading, key capture, Escape, found marks and opening links. jsdom has no layout, so after changing page layout or the game, play it in a real browser at 1024px and wider, in both languages.
+Vitest covers the copy email button, which project image takes the transition name, cumulative scroll movement, direction changes, the back-to-top threshold, reduced motion, menu navigation, Escape handling, and language-link fragments. For play mode it covers movement and collision, the desktop gate, on-demand loading, key capture, Escape, found marks and opening links. jsdom has no layout, so after changing page layout or the game, play it in a real browser at 1024px and wider, in both languages.
 
-The current build has thirteen HTML pages and twelve canonical sitemap entries. Static checks validate all pages, aligned translation keys, localized content, metadata, local assets and fragments, absence of public CV files and download links, contact options, featured-project order in the cards and the shelf, unique transition names, valid scroll timelines, the hidden homepage Play button, all five case-study sections, project destinations, external-link attributes, absence of hydrated React islands, and the sitemap.
+The current build has thirteen HTML pages and twelve canonical sitemap entries. Static checks validate all pages, aligned translation keys, localized content, metadata, local assets and fragments, absence of public CV files and download links, contact options, featured-project order in the cards and the shelf, unique transition names, valid scroll timelines, the hidden homepage Play and copy email buttons, all five case-study sections, project destinations, external-link attributes, absence of hydrated React islands, and the sitemap.
 
 GitHub Actions (`.github/workflows/deploy.yml`) runs tests, build, and generated-page checks, then publishes `dist/` on pushes to `master`. Pull requests build and check without publishing. No server adapter or deployment service is required. Keep the output directory and the base path aligned with the workflow. If the hosting address changes, update `site` and `base` in `astro.config.mjs`, the portfolio live URL, and the expected URLs in the static checks. Do not commit generated `dist/` or `.astro/` files.
 
