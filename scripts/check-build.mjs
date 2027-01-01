@@ -83,6 +83,10 @@ for (const file of files) {
     const contact = document.getElementById('contact')
     assert.ok(contact?.textContent.includes(catalogs[locale].contact.tagline), file)
     assert.ok(contact?.querySelector('a[href^="mailto:"]'), `Missing email contact: ${file}`)
+    // Revealed by script, since copying needs the clipboard API.
+    const copy = contact?.querySelector('[data-copy-email]')
+    assert.ok(copy?.hasAttribute('hidden'), `Copy button must be present and hidden: ${file}`)
+    assert.equal(`mailto:${copy.dataset.copyEmail}`, contact.querySelector('a[href^="mailto:"]').getAttribute('href'), file)
     assert.ok(contact?.querySelector('a[href="https://www.linkedin.com/in/pablobessone/"]'), `Missing LinkedIn contact: ${file}`)
     const cards = [...document.querySelectorAll('#work article')]
     assert.equal(cards.length, featuredSlugs.length, file)

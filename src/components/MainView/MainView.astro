@@ -46,12 +46,14 @@ const sections = [
 
 <script>
   import { initializeNavigation } from './navigation'
+  import { initializeCopyEmail } from '../Contact/copyEmail'
   import { initializeProjectTransitions } from './transitions'
   import { initializePlay } from '../Play/play'
   const portfolio = document.querySelector<HTMLElement>('[data-portfolio]')
   if (portfolio) {
     initializeNavigation(portfolio)
     initializeProjectTransitions(portfolio)
+    initializeCopyEmail(portfolio)
     initializePlay(portfolio)
   }
 </script>

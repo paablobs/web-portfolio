@@ -130,6 +130,9 @@
     }
   },
   "contact": {
+    "copyEmail": "Copy email",
+    "copied": "Email copied",
+    "copyFailed": "Could not copy",
     "tagline": "Open to full stack, frontend and backend roles. My strongest focus is React and TypeScript, with professional experience in NestJS services, SQL and integrations.",
     "linkedin": "LinkedIn",
     "github": "GitHub",
