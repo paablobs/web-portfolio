@@ -25,7 +25,7 @@ export const projects = [
     codeUrl: 'https://github.com/paablobs/sabotetris', liveUrl: 'https://paablobs.github.io/sabotetris/',
   },
   {
-    slug: 'web-portfolio', title: 'Web Portfolio', featured: true,
+    slug: 'web-portfolio', title: 'Web Portfolio', featured: false,
     descKey: 'work.webPortfolioDescription', altKey: 'work.webPortfolioImageAlt',
     stack: ['Astro', 'React', 'TypeScript', 'SCSS Modules', 'Vitest', 'GitHub Actions'], image: webPortfolioImage,
     codeUrl: 'https://github.com/paablobs/web-portfolio', liveUrl: 'https://paablobs.github.io/web-portfolio/',
