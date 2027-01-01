@@ -43,14 +43,16 @@ const Work = ({ language }: WorkProps) => {
                                 <a href={item.codeUrl} target='_blank' rel='noopener noreferrer' className={styles.work__link}>
                                     {t('work.code')}
                                 </a>
-                                <a
-                                    href={item.liveUrl}
-                                    target='_blank'
-                                    rel='noopener noreferrer'
-                                    className={styles.work__link}
-                                >
-                                    {t('work.live')}
-                                </a>
+                                {item.liveUrl && (
+                                    <a
+                                        href={item.liveUrl}
+                                        target='_blank'
+                                        rel='noopener noreferrer'
+                                        className={styles.work__link}
+                                    >
+                                        {t('work.live')}
+                                    </a>
+                                )}
                             </div>
                         </div>
                     </article>

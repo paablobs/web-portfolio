@@ -1,16 +1,36 @@
+import type { ImageMetadata } from 'astro'
 import webPortfolioImage from '../assets/Webportoflio.png'
 import noutImage from '../assets/nout.png'
+import docverniaImage from '../assets/docvernia.png'
 import nimvoImage from '../assets/nimvo.png'
 import sabotetrisImage from '../assets/Tetris.png'
 import whatDayImage from '../assets/whatday.png'
 
+type Project = {
+  slug: string
+  title: string
+  featured: boolean
+  descKey: string
+  altKey: string
+  stack: string[]
+  image: ImageMetadata
+  codeUrl: string
+  liveUrl?: string // Omitted when the project has no hosted version.
+}
+
 // Preserve existing detail URLs even when a project is no longer featured.
-export const projects = [
+export const projects: Project[] = [
   {
     slug: 'nout', title: 'Nout', featured: true,
     descKey: 'work.noutDescription', altKey: 'work.noutImageAlt',
     stack: ['React', 'TypeScript', 'Firestore', 'TipTap', 'Vitest', 'Playwright'], image: noutImage,
     codeUrl: 'https://github.com/paablobs/Nout', liveUrl: 'https://nout.it',
+  },
+  {
+    slug: 'docvernia', title: 'Docvernia', featured: true,
+    descKey: 'work.docverniaDescription', altKey: 'work.docverniaImageAlt',
+    stack: ['Python', 'FastAPI', 'LlamaIndex', 'Chroma', 'Ollama', 'MCP', 'React'], image: docverniaImage,
+    codeUrl: 'https://github.com/paablobs/docvernia',
   },
   {
     slug: 'nimvo', title: 'Nimvo', featured: true,

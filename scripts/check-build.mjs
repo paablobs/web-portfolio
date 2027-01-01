@@ -7,8 +7,8 @@ const dist = new URL('../dist/', import.meta.url)
 const site = 'https://paablobs.github.io'
 const base = '/web-portfolio/'
 const files = readdirSync(dist, { recursive: true }).filter(file => file.endsWith('.html'))
-const slugs = ['nout', 'nimvo', 'sabotetris', 'web-portfolio', 'what-day-is-next']
-const featuredSlugs = ['nout', 'nimvo', 'sabotetris']
+const slugs = ['nout', 'docvernia', 'nimvo', 'sabotetris', 'web-portfolio', 'what-day-is-next']
+const featuredSlugs = ['nout', 'docvernia', 'nimvo', 'sabotetris']
 const caseStudySections = ['problem', 'architecture', 'decisions', 'quality', 'limitations']
 const privateCvFiles = ['Pablo_Bessone_CV.pdf', 'Pablo_Bessone_CV.txt']
 for (const filename of privateCvFiles) {
