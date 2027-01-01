@@ -100,7 +100,7 @@ No animation library: CSS scroll timelines, keyframes and cross-document view tr
 ## Editing content
 
 - Edit `src/locales/en.json` and `src/locales/es.json`, keeping their keys aligned. `translate(language)` provides `t(key)` for strings and `ta(key)` for arrays.
-- Projects live in `src/data/projects.ts`: slug, title, translation keys, stack, image, repository URL, live URL and a `featured` flag. The homepage features **Nout, Nimvo, Sabotetris and Web Portfolio**, in that order. What Day Is Next remains available at its existing detail URLs without appearing in the featured cards.
+- Projects live in `src/data/projects.ts`: slug, title, translation keys, stack, image, repository URL, live URL and a `featured` flag. The homepage features **Nout, Nimvo and Sabotetris**, in that order. Web Portfolio and What Day Is Next remain available at their existing detail URLs without appearing in the featured cards.
 - Each project needs `caseStudies.<slug>` paragraphs in both catalogs for `problem`, `architecture`, `decisions`, `quality` and `limitations`. Adding a catalog entry and its translations creates both detail pages and sitemap entries; `featured: true` also displays its card. The build checks list all expected slugs and the featured order explicitly; update both lists when changing the selection.
 - Contact destinations live in `src/constants.ts`. The copy email button is `hidden` in the HTML and revealed by `copyEmail.ts` when the clipboard is available. Profile and project images live in `src/assets/`.
 - To add a language, extend `locales`, `languages`, and `translations` in `src/i18n.ts`, add its catalog, and update the alternate-language navigation, metadata, and static checks, which currently target English and Spanish.

@@ -8,7 +8,7 @@ const site = 'https://paablobs.github.io'
 const base = '/web-portfolio/'
 const files = readdirSync(dist, { recursive: true }).filter(file => file.endsWith('.html'))
 const slugs = ['nout', 'nimvo', 'sabotetris', 'web-portfolio', 'what-day-is-next']
-const featuredSlugs = ['nout', 'nimvo', 'sabotetris', 'web-portfolio']
+const featuredSlugs = ['nout', 'nimvo', 'sabotetris']
 const caseStudySections = ['problem', 'architecture', 'decisions', 'quality', 'limitations']
 const privateCvFiles = ['Pablo_Bessone_CV.pdf', 'Pablo_Bessone_CV.txt']
 for (const filename of privateCvFiles) {
@@ -101,7 +101,9 @@ for (const file of files) {
     // Two elements sharing a name would cancel the page transition.
     assert.deepEqual([...document.querySelectorAll('[style*="view-transition-name"]')].map(image => image.getAttribute('style')),
       featuredSlugs.map(slug => `view-transition-name:project-${slug}`), file)
-    assert.ok(!document.querySelector(`a[href="${base}${locale}/projects/what-day-is-next/"]`), file)
+    for (const slug of slugs.filter(slug => !featuredSlugs.includes(slug))) {
+      assert.ok(!document.querySelector(`a[href="${base}${locale}/projects/${slug}/"]`), `Not featured: ${file}/${slug}`)
+    }
     // Play mode is revealed by script on desktop only.
     const play = document.querySelector('[data-play-start]')
     assert.ok(play?.hasAttribute('hidden'), `Play button must be present and hidden: ${file}`)
